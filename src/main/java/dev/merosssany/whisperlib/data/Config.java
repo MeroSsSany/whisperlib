@@ -12,7 +12,9 @@ public class Config {
     public static final ForgeConfigSpec.ConfigValue<String> SELECTED_MODEL;
     public static final ForgeConfigSpec.IntValue REFRESH_TIME;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> DOWNLOADED_MODELS;
-    public static ForgeConfigSpec.BooleanValue SHOW_TRANSCRIPT;
+    public static final ForgeConfigSpec.BooleanValue SHOW_TRANSCRIPT;
+    public static final ForgeConfigSpec.DoubleValue THRESHOLD;
+    public static final ForgeConfigSpec.IntValue TIMEOUT;
     
     static {
         BUILDER.push("Whisper AI Model Settings");
@@ -38,6 +40,15 @@ public class Config {
         SHOW_TRANSCRIPT = BUILDER
                 .comment("Should the transcribed voice text be displayed?")
                 .define("show_transcript", true);
+        
+        TIMEOUT = BUILDER
+                .comment("The silence timeout.\nWhen to send message to AI after silence.")
+                .defineInRange("timeout", 800, 0,3000);
+        
+        THRESHOLD = BUILDER
+                .comment("At what threshold should WhisperLib detect speech.")
+                .defineInRange("threshold", 0.02, 0.001, 1)
+                ;
         
         BUILDER.pop();
         SPEC = BUILDER.build();

@@ -115,8 +115,12 @@ dependencies {
 // 1. Configure the Shadow JAR
 shadowJar {
     configurations = [project.configurations.shade]
-    relocate 'io.github.givimad.whisperjni', 'dev.merosssany.whisperlib.repack.whisperjni'
+    relocate 'io.github.givimad.whisperjni', 'dev.merosssany.whisperlib.whisperjni'
     archiveClassifier.set('shaded') // Use a classifier to distinguish it
+
+    dependencies {
+        exclude(dependency('org.jetbrains:annotations:.*'))
+    }
 }
 
 // 2. Tell reobf to use the shaded jar as its input

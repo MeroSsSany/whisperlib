@@ -1,6 +1,7 @@
 package dev.merosssany.whisperlib;
 
 import com.mojang.logging.LogUtils;
+import dev.merosssany.whisperlib.data.Config;
 import dev.merosssany.whisperlib.data.DataLoader;
 import dev.merosssany.whisperlib.events.WhisperVoiceResult;
 import io.github.givimad.whisperjni.WhisperContext;
@@ -117,10 +118,10 @@ public class VoiceManager {
                 byte[] byteBuffer = new byte[3200]; // 100ms chunks
                 
                 while (isListening) {
-                    int nbytes = line.read(byteBuffer, 0, byteBuffer.length);
-                    if (nbytes <= 0) continue;
+                    int nBytes = line.read(byteBuffer, 0, byteBuffer.length);
+                    if (nBytes <= 0) continue;
                     
-                    float[] chunk = convertToFloat(byteBuffer, nbytes);
+                    float[] chunk = convertToFloat(byteBuffer, nBytes);
                     float rms = calculateRMS(chunk);
                     
                     lastRms = rms;
@@ -204,9 +205,20 @@ public class VoiceManager {
         return isListening;
     }
     
+    public static void loadConfig() {
+        setVolumeThreshold(Config.THRESHOLD.get().floatValue());
+        setSilenceTimeout(Config.TIMEOUT.get());
+    }
+    
     public static float getLastRms() { return lastRms; }
     public static float getVolumeThreshold() { return VOLUME_THRESHOLD; }
-    public static void setVolumeThreshold(float val) { VOLUME_THRESHOLD = val; }
+    public static void setVolumeThreshold(float val) {
+        VOLUME_THRESHOLD = val;
+        Config.THRESHOLD.set((double) val);
+    }
     public static int getSilenceTimeout() { return SILENCE_TIMEOUT_MS; }
-    public static void setSilenceTimeout(int val) { SILENCE_TIMEOUT_MS = val; }
+    public static void setSilenceTimeout(int val) {
+        SILENCE_TIMEOUT_MS = val;
+        Config.TIMEOUT.set(val);
+    }
 }

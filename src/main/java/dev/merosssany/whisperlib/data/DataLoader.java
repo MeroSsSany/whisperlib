@@ -118,6 +118,8 @@ public class DataLoader {
         select(selected);
         
         if (!selected.toLowerCase().contains("none")) VoiceManager.init();
+        
+        VoiceManager.loadConfig();
     }
     
     public static Path getSelectedPath() {
